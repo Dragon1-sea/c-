@@ -1,26 +1,32 @@
 #include <iostream>
 #include "string"
 using namespace std;
+
 void Printname(const string& name){
     cout <<name<<endl;
 }
+//基础学生类
 class Student{
     private:
-        string name;
-        int age;
+        int m_id;
+        string m_name;
+        int m_age;
+        bool m_gender;
+        int m_grade; 
     public:
-        Student(string n, int m){
-            name = n;
-            age = m;
+        Student(int id, string name, int age, bool gender, int grade )
+        :m_id(id),m_name(name),m_age(age),m_gender(gender),m_grade(grade) {}
+        void print_massage(const string& name){
+            cout <<"id:"<<m_id<<endl;
+            cout <<"name:"<<m_name<<endl;
+            cout <<"age:"<<m_age<<endl;
+            cout <<"gender:"<<m_gender<<endl;
+            cout <<"grade:"<<m_grade<<endl;
         }
-        void showInfo() {
-        cout << "Name: " << name << endl;
-        cout << "Age: " << age << endl;
-    }
-         
+       
 };
 int main(){
-    Student s1("longhai", 20);
-    s1.showInfo();
-
+    Student s1(1,"dragon",24,0,100);
+    s1.print_massage("dragon");
+ 
 }
