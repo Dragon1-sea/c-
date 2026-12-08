@@ -17,10 +17,10 @@ class Student{
         cout << "Name: " << name << endl;
         cout << "Age: " << age << endl;
     }
-        
+         
 };
 int main(){
-    Student s1("long", 20);
+    Student s1("longhai", 20);
     s1.showInfo();
 
 }
