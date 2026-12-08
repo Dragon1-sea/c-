@@ -20,7 +20,7 @@ class Student{
         
 };
 int main(){
-    Student s1("long haiyang", 20);
+    Student s1("long", 20);
     s1.showInfo();
 
 }
