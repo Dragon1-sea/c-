@@ -61,6 +61,7 @@ int main(){
     Student s1(1,"dragon",24,0,100);
     Student s2(1, "Tom", 20, true, 90);
     Student s3(2, "Jack", 21, false, 85);
+    Student s4(3, "Conflict", 21, false, 85);
     StudentManager manager;
     manager.addStudent(s1);
     const Student* result = manager.findStudent(2);
