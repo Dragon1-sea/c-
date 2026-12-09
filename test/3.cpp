@@ -3,9 +3,6 @@
 #include <vector>
 using namespace std;
 
-void Printname(const string& name){
-    cout <<name<<endl;
-}
 //基础学生类
 class Student{
     private:
@@ -27,7 +24,10 @@ class Student{
         }
         int student_getid()const{
             return m_id;
-        }      
+        } 
+         const string& getName() const {
+            return m_name;
+         }     
 };
 
 class StudentManager {
@@ -42,8 +42,10 @@ class StudentManager {
             }
            // 添加学生
             m_students.push_back(student);
+            cout<<student.getName()<<endl;
             return true;
     }
+
      // 根据学号查找学生
         const Student* findStudent(int id) const {
           for (const Student& student : m_students) {
@@ -59,26 +61,19 @@ int main(){
     Student s1(1,"dragon",24,0,100);
     Student s2(1, "Tom", 20, true, 90);
     Student s3(2, "Jack", 21, false, 85);
-    s1.print_massage();
     StudentManager manager;
     manager.addStudent(s1);
-    const Student* result = manager.findStudent(1);
+    const Student* result = manager.findStudent(2);
     if (result != nullptr) {
         result->print_massage();
     } else {
         cout << "Student not found!" << endl;
     }
-    if (manager.addStudent(s1)) {
-        cout << "s1 added successfully" << endl;
-    }
-
     if (!manager.addStudent(s2)) {
         cout << "s2 ID already exists" << endl;
     }
-
     if (manager.addStudent(s3)) {
         cout << "s3 added successfully" << endl;
     }
-
     return 0;
 }   
